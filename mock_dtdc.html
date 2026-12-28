@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mock DTDC Tracking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c62828;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        label {
+            display: block;
+            margin: 25px 0 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #c62828;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #a51e1e;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 18px;
+            background: #f7f8fb;
+            border-radius: 8px;
+        }
+
+        .detail {
+            padding: 9px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .detail strong {
+            display: inline-block;
+            min-width: 175px;
+        }
+
+        .not-found {
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        .status {
+            color: #16763a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Mock DTDC Tracking</h1>
+
+        <p>Shipment Tracking Portal — Testing Environment</p>
+
+        <label for="consignment">
+            Enter Consignment Number
+        </label>
+
+        <input
+            type="text"
+            id="consignment"
+            placeholder="Example: D1008513074"
+        >
+
+        <button id="searchButton" onclick="trackShipment()">
+            Track Shipment
+        </button>
+
+        <div id="result" aria-live="polite">
+            Enter a consignment number to view shipment details.
+        </div>
+
+    </div>
+
+    <script>
+        const shipments = {
+            "D1008513074": {
+                origin: "Chennai",
+                destination: "London",
+                weight: "2 kg",
+                status: "Delivered",
+                expectedDate: "2026-10-20"
+            },
+
+            "7D137690827": {
+                origin: "Coimbatore",
+                destination: "Singapore",
+                weight: "1.5 kg",
+                status: "Return Initiated",
+                expectedDate: "2026-10-28"
+            },
+
+            "7D134413271": {
+                origin: "Chennai",
+                destination: "New York",
+                weight: "3 kg",
+                status: "Delivered",
+                expectedDate: "2026-10-22"
+            },
+
+            "TEST12345": {
+                origin: "Madurai",
+                destination: "Dubai",
+                weight: "0.5 kg",
+                status: "In Transit",
+                expectedDate: "2026-10-30"
+            }
+        };
+
+        function trackShipment() {
+            const input = document
+                .getElementById("consignment")
+                .value.trim();
+
+            const result = document.getElementById("result");
+
+            if (input === "") {
+                result.innerHTML =
+                    '<p class="not-found">Please enter a consignment number.</p>';
+                return;
+            }
+
+            const shipment = shipments[input.toUpperCase()];
+
+            if (!shipment) {
+                result.innerHTML = `
+                    <p class="not-found" id="trackingStatus">
+                        Shipment Not Found
+                    </p>
+                    <div class="detail">
+                        <strong>Consignment Number:</strong>
+                        <span>${escapeHTML(input)}</span>
+                    </div>
+                `;
+                return;
+            }
+
+            result.innerHTML = `
+                <h3>Shipment Details</h3>
+
+                <div class="detail">
+                    <strong>Consignment Number:</strong>
+                    <span id="resultConsignment">${input.toUpperCase()}</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Origin:</strong>
+                    <span id="origin">${shipment.origin}</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Destination:</strong>
+                    <span id="destination">${shipment.destination}</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Weight:</strong>
+                    <span id="weight">${shipment.weight}</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Current Status:</strong>
+                    <span id="trackingStatus" class="status">${shipment.status}</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Expected Delivery:</strong>
+                    <span id="expectedDate">${shipment.expectedDate}</span>
+                </div>
+            `;
+        }
+
+        function escapeHTML(value) {
+            return value.replace(/[&<>"']/g, function (character) {
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                };
+
+                return entities[character];
+            });
+        }
+
+        document
+            .getElementById("consignment")
+            .addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    trackShipment();
+                }
+            });
+    </script>
+
+</body>
+</html>

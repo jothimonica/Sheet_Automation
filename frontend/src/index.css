@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #f6f8f7;
+  --color-ink: #24312d;
+  --color-muted: #52635c;
+  --color-brand: #256b5a;
+  --color-mint: #ddf3ea;
+  --color-line: #dce5e1;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid #256b5a;
+    outline-offset: 3px;
+  }
+  progress {
+    accent-color: #256b5a;
+  }
+}
+
+@layer components {
+  .primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-brand px-5 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-[#1d5648] disabled:cursor-not-allowed disabled:bg-[#e0e7e3] disabled:text-muted;
+  }
+  .secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .quiet {
+    @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold text-brand transition-colors hover:bg-mint disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .eyebrow {
+    @apply text-xs font-bold tracking-[.15em] text-muted;
+  }
+}
